@@ -1,22 +1,21 @@
-import logo from "../Images/logo-t.png";
 import Posts from "./Posts";
 import SharePost from "./SharePost";
 import User from "./User";
-import { Container, Row, Col } from "reactstrap"; //import the Reactstrap Components
+import { Row, Col } from "reactstrap";
 
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
 const Home = () => {
-  const email = useSelector((state) => state.users.user.email);
+  const email = useSelector((state) => state.users?.user?.email);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!email) {
-      navigate("/login");
+      navigate("/login", { replace: true });
     }
-  }, [email]);
+  }, [email, navigate]);
 
   return (
     <div>
