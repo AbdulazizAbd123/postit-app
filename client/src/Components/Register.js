@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 
 const Register = () => {
   //Retrieve the current value of the state and assign it to a variable.
-  const userList = useSelector((state) => state.users.value);
+  const userList = useSelector((state) => state.users?.value || []);
 
   //Create the state variables
   const [name, setname] = useState("");

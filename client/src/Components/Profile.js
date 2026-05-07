@@ -1,19 +1,19 @@
 import { useSelector } from "react-redux";
-
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
 const Profile = () => {
-  const email = useSelector((state) => state.users.user.email);
-  const name = useSelector((state) => state.users.user.name);
+  const user = useSelector((state) => state.users?.user || {});
+  const email = user?.email;
+  const name = user?.name;
 
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!email) {
-      navigate("/login");
+      navigate("/login", { replace: true });
     }
-  }, [email]);
+  }, [email, navigate]);
 
   return (
     <div>

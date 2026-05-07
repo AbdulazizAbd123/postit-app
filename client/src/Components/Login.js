@@ -1,4 +1,3 @@
-import img1 from "../Images/loginImage.jpg";
 import logo from "../Images/logo-t.png";
 import {
   Button,
@@ -12,50 +11,45 @@ import {
 } from "reactstrap";
 
 import { Link } from "react-router-dom";
-
 import { useState, useEffect } from "react";
-
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../Features/UserSlice";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-  const [email, setemail] = useState();
-  const [password, setpassword] = useState();
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const user = useSelector((state) => state.users.user);
-  const isSuccess = useSelector((state) => state.users.isSuccess);
-  const isError = useSelector((state) => state.users.isError);
+  const user = useSelector((state) => state.users?.user || {});
+  const isSuccess = useSelector((state) => state.users?.isSuccess);
 
-  const handleLogin = () => {
+  const handleLogin = (e) => {
+    e.preventDefault();
+
     const userData = {
       email,
       password,
     };
+
     dispatch(login(userData));
   };
 
   useEffect(() => {
-    if (isError) {
-      navigate("/login");
+    if (isSuccess && user?.email) {
+      navigate("/", { replace: true });
     }
-    if (isSuccess) {
-      navigate("/");
-    } else {
-      navigate("/login");
-    }
-  }, [user, isError, isSuccess]);
+  }, [user, isSuccess, navigate]);
 
   return (
     <div>
       <Container>
-        <Form>
+        <Form onSubmit={handleLogin}>
           <Row>
             <Col md={3}>
-              <img src={logo} />
+              <img src={logo} alt="Postit logo" />
             </Col>
           </Row>
 
@@ -68,6 +62,7 @@ const Login = () => {
                   name="email"
                   placeholder="Enter email..."
                   type="email"
+                  value={email}
                   onChange={(e) => setemail(e.target.value)}
                 />
               </FormGroup>
@@ -83,6 +78,7 @@ const Login = () => {
                   name="password"
                   placeholder="Enter Password..."
                   type="password"
+                  value={password}
                   onChange={(e) => setpassword(e.target.value)}
                 />
               </FormGroup>
@@ -91,7 +87,7 @@ const Login = () => {
 
           <Row>
             <Col md={3}>
-              <Button onClick={() => handleLogin()}>Login</Button>
+              <Button type="submit">Login</Button>
               <p className="smalltext">
                 No Account? <Link to="/register">Sign Up now.</Link>
               </p>

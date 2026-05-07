@@ -1,9 +1,7 @@
 import { Col, Row, Input, Button, Container } from "reactstrap";
-
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-
 import { savePost } from "../Features/PostSlice";
 
 const SharePost = () => {
@@ -12,20 +10,26 @@ const SharePost = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const email = useSelector((state) => state.users.user.email);
+  const email = useSelector((state) => state.users?.user?.email);
 
   const handlePost = async () => {
-    // Validate that postMsg is not empty
-    if (!postMsg.trim()) {
-      alert("Post message is required."); // Display an alert or set an error state
-      return; // Exit the function early if validation fails
+    if (!email) {
+      navigate("/login", { replace: true });
+      return;
     }
+
+    if (!postMsg.trim()) {
+      alert("Post message is required.");
+      return;
+    }
+
     const postData = {
       postMsg: postMsg,
       email: email,
     };
-    dispatch(savePost(postData)); // Dispatch the savePost thunk from the Posts Slice.
-    setpostMsg(""); //clear the text area after posting
+
+    dispatch(savePost(postData));
+    setpostMsg("");
   };
 
   return (
